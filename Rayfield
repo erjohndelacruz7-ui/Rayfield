@@ -1,0 +1,53 @@
+local Rayfield = loadstring(game:HttpGet("https://raw.githubusercontent.com/shlexware/Rayfield/main/source"))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "Aladia PvP UI",
+   LoadingTitle = "Aladia PvP Script",
+   LoadingSubtitle = "Rayfield UI",
+   ConfigurationSaving = {
+      Enabled = false
+   },
+   KeySystem = false
+})
+
+local Tab = Window:CreateTab("Main", 4483362458)
+
+-- WalkSpeed Slider
+Tab:CreateSlider({
+   Name = "WalkSpeed",
+   Min = 16,
+   Max = 100,
+   Increment = 1,
+   CurrentValue = 16,
+   Callback = function(Value)
+      game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = Value
+   end,
+})
+
+-- JumpPower Slider
+Tab:CreateSlider({
+   Name = "JumpPower",
+   Min = 50,
+   Max = 150,
+   Increment = 1,
+   CurrentValue = 50,
+   Callback = function(Value)
+      game.Players.LocalPlayer.Character.Humanoid.JumpPower = Value
+   end,
+})
+
+-- Reset Character
+Tab:CreateButton({
+   Name = "Reset Character",
+   Callback = function()
+      game.Players.LocalPlayer.Character:BreakJoints()
+   end,
+})
+
+-- Rejoin Server
+Tab:CreateButton({
+   Name = "Rejoin Server",
+   Callback = function()
+      game:GetService("TeleportService"):Teleport(game.PlaceId, game.Players.LocalPlayer)
+   end,
+})
